@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="bn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#0b382b">
+<meta name="description" content="HIDAYAH — হিদায়াহ: নামাজের সময়, দোয়া, তাসবিহ ও ইসলামিক জ্ঞান">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black">
+<meta name="apple-mobile-web-app-title" content="HIDAYAH">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="manifest" href="manifest.json">
+<link rel="stylesheet" href="style.css">
+<title>HIDAYAH — হিদায়াহ</title>
+</head>
+<body>
+<header><img src="icon-192.png" alt="" width="44" height="44"><div><div class="brand">HIDAYAH</div><div class="tag">হিদায়াহ • আলোর পথে</div></div></header>
+
+<main>
+<section data-page="home">
+  <div class="hero">
+    <div class="small">আসসালামু আলাইকুম</div>
+    <div id="today" class="today"></div>
+    <div class="next"><span id="nextName">—</span><b id="nextTime"></b><span id="countdown" class="small"></span></div>
+    <button class="link" data-go="prayer">সব ওয়াক্ত দেখুন ›</button>
+  </div>
+  <div class="grid">
+    <button class="feature" data-go="quran">📖<b>আল-কুরআন</b><span>শিগগিরই আসছে</span></button>
+    <button class="feature" data-go="prayer">🕌<b>নামাজের সময়</b><span>আপনার এলাকা অনুযায়ী</span></button>
+    <button class="feature" data-go="dua">🤲<b>দোয়া</b><span>সূত্রসহ</span></button>
+    <button class="feature" data-go="tasbih">📿<b>তাসবিহ</b><span>জিকির গণনা</span></button>
+  </div>
+  <div class="panel">
+    <h2>কুরআনের আয়াত</h2>
+    <p class="arabic" lang="ar" dir="rtl">وَقُل رَّبِّ زِدْنِي عِلْمًا</p>
+    <p>আর বলুন, হে আমার রব, আমার জ্ঞান বৃদ্ধি করুন।</p>
+    <div class="muted">সূরা ত্ব-হা, ২০:১১৪</div>
+  </div>
+</section>
+
+<section data-page="prayer" hidden>
+  <div class="panel">
+    <h2>নামাজের সময়সূচি</h2>
+    <label>জেলা / শহর<select id="city"></select></label>
+    <button class="btn" id="gps">📍 আমার অবস্থান ব্যবহার করুন</button>
+    <p id="gpsMsg" class="muted" role="status"></p>
+    <div id="times"></div>
+    <label>আসরের হিসাব<select id="madhab"><option value="hanafi">হানাফি</option><option value="shafi">শাফেয়ি / অন্যান্য</option></select></label>
+    <p class="muted">হিসাব পদ্ধতি: ইউনিভার্সিটি অব ইসলামিক সায়েন্সেস, করাচি (ফজর ১৮°, এশা ১৮°)। গণনা লাইব্রেরি: Adhan। স্থানীয় মসজিদ বা ইসলামিক ফাউন্ডেশনের সময়সূচির সাথে কয়েক মিনিট পার্থক্য হতে পারে। সাহরি ও ইফতারে সতর্কতার জন্য স্থানীয় সময়সূচি মিলিয়ে নিন।</p>
+  </div>
+</section>
+
+<section data-page="quran" hidden>
+  <div class="panel"><h2>আল-কুরআন</h2><p>১১৪টি সূরার আরবি পাঠ ও বাংলা অনুবাদ পরের ধাপে যাচাইকৃত উৎস থেকে যুক্ত হবে।</p></div>
+</section>
+
+<section data-page="dua" hidden>
+  <div class="panel">
+    <h2>ঘুম থেকে ওঠার দোয়া</h2>
+    <p class="arabic" lang="ar" dir="rtl">الْحَمْدُ لِلَّهِ الَّذِي أَحْيَانَا بَعْدَ مَا أَمَاتَنَا وَإِلَيْهِ النُّشُورُ</p>
+    <p><b>উচ্চারণ:</b> আলহামদু লিল্লাহিল্লাযী আহইয়ানা বা‘দা মা আমাতানা ওয়া ইলাইহিন নুশূর।</p>
+    <p><b>অর্থ:</b> সকল প্রশংসা আল্লাহর, যিনি আমাদের মৃত্যু (ঘুম) দেওয়ার পর জীবিত করলেন, আর তাঁরই কাছে পুনরুত্থান।</p>
+    <div class="muted">সূত্র: সহিহ বুখারি, ৬৩১২</div>
+  </div>
+</section>
+
+<section data-page="tasbih" hidden>
+  <div class="panel center">
+    <h2>ডিজিটাল তাসবিহ</h2>
+    <label>জিকির<select id="dhikr"></select></label>
+    <label>লক্ষ্য<input id="target" type="number" inputmode="numeric" min="1" max="100000"></label>
+    <p class="arabic" id="dhikrAr" lang="ar" dir="rtl"></p>
+    <button id="tap" aria-label="গণনা করুন"><span id="count">০</span><small id="progress"></small></button>
+    <p id="done" role="status"></p>
+    <button class="btn outline" id="reset">রিসেট</button>
+  </div>
+</section>
+
+<section data-page="more" hidden>
+  <div class="panel">
+    <h2>অন্যান্য</h2>
+    <div class="row">📚 হাদিস <span class="muted">আসছে</span></div>
+    <div class="row">🎧 ইসলামিক অডিও <span class="muted">আসছে</span></div>
+    <div class="row">🗓️ হিজরি ক্যালেন্ডার <span class="muted">আসছে</span></div>
+    <div class="row">🔖 বুকমার্ক ও সার্চ <span class="muted">আসছে</span></div>
+    <h2>আইফোনে যুক্ত করবেন যেভাবে</h2>
+    <p>Safari-তে অ্যাপটি খুলুন → Share বোতাম → “Add to Home Screen”।</p>
+  </div>
+</section>
+</main>
+
+<nav>
+  <button data-go="home">🏠<span>হোম</span></button>
+  <button data-go="quran">📖<span>কুরআন</span></button>
+  <button data-go="dua">🤲<span>দোয়া</span></button>
+  <button data-go="tasbih">📿<span>তাসবিহ</span></button>
+  <button data-go="more">☰<span>অন্যান্য</span></button>
+</nav>
+<script src="adhan.min.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
